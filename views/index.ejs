@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking Management System</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SP</span>
+          <div>
+            <h1>Smart Parking</h1>
+            <p>Parking Management Dashboard</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="badge">Realtime</span>
+          <span class="badge accent">MongoDB</span>
+        </div>
+      </nav>
+
+      <main class="layout">
+        <section class="panel panel-intro">
+          <div>
+            <p class="eyebrow">Sistem manajemen parkir</p>
+            <h2>Kelola slot parkir, kendaraan, dan status dengan mudah.</h2>
+            <p class="intro-text">
+              Catat kendaraan masuk, pantau status slot, dan kelola parkir secara profesional menggunakan dashboard yang bersih dan informatif.
+            </p>
+          </div>
+          <div class="dashboard-cards">
+            <article class="stat-card large">
+              <span>Total Slot</span>
+              <strong><%= total %></strong>
+            </article>
+            <article class="stat-card">
+              <span>Terisi</span>
+              <strong><%= completed %></strong>
+            </article>
+            <article class="stat-card">
+              <span>Tersedia</span>
+              <strong><%= pending %></strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel panel-grid">
+          <article class="card card-form">
+            <div class="card-heading">
+              <h3>Catat Kendaraan Masuk</h3>
+              <p>Masukkan detail kendaraan dan alokasikan slot parkir.</p>
+            </div>
+            <form action="/items" method="POST" class="task-form">
+              <label>
+                <span>Nomor Polisi</span>
+                <input type="text" name="title" placeholder="Contoh: B 1234 XYZ" required />
+              </label>
+              <label>
+                <span>Model / Catatan</span>
+                <textarea name="description" placeholder="Jenis kendaraan, warna, atau catatan tambahan"></textarea>
+              </label>
+              <div class="field-row">
+                <label>
+                  <span>Tipe Kendaraan</span>
+                  <select name="category">
+                    <option>Motor</option>
+                    <option>Mobil</option>
+                    <option>Truk</option>
+                    <option>Lainnya</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Status Slot</span>
+                  <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="primary-btn">Simpan Parkir</button>
+            </form>
+          </article>
+
+          <article class="card card-list">
+            <div class="card-heading">
+              <h3>Daftar Parkir</h3>
+              <p>Semua kendaraan yang terdaftar cocok untuk monitoring slot parkir.</p>
+            </div>
+            <% if (items.length === 0) { %>
+              <div class="empty-state">
+                <p>Belum ada kendaraan terdaftar. Tambahkan data kendaraan masuk terlebih dahulu.</p>
+              </div>
+            <% } else { %>
+              <div class="tasks-list">
+                <% items.forEach((item) => { %>
+                  <article class="task-card <%= item.completed ? 'done' : '' %>">
+                    <div class="task-meta">
+                      <div>
+                        <h4><%= item.title %></h4>
+                        <p><%= item.description || 'Tidak ada informasi tambahan' %></p>
+                      </div>
+                      <div class="badge-row">
+                        <span class="pill"><%= item.category %></span>
+                        <span class="pill priority"><%= item.priority %></span>
+                      </div>
+                    </div>
+                    <div class="task-footer">
+                      <span class="date"><%= new Date(item.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                      <div class="actions">
+                        <form method="POST" action="/items/<%= item._id %>/toggle">
+                          <button type="submit" class="secondary"><%= item.completed ? 'Keluar' : 'Masuk' %></button>
+                        </form>
+                        <form method="POST" action="/items/<%= item._id %>/delete">
+                          <button type="submit" class="danger">Hapus</button>
+                        </form>
+                      </div>
+                    </div>
+                  </article>
+                <% }) %>
+              </div>
+            <% } %>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

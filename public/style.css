@@ -1,0 +1,384 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: #e8edf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 30%),
+    linear-gradient(180deg, #06111e 0%, #0f172a 80%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 28px;
+  border-radius: 24px;
+  background: rgba(20, 28, 45, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.22);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-mark {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+
+.brand p,
+.eyebrow,
+.intro-text,
+.card-heading p,
+.empty-state p,
+.task-card p,
+.date {
+  color: #cbd5e1;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.badge,
+.badge.accent,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.badge.accent {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fed7aa;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 28px;
+  background: rgba(12, 22, 44, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.18);
+}
+
+.panel-intro {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.76rem;
+  margin-bottom: 16px;
+}
+
+.panel-intro h2 {
+  font-size: clamp(2rem, 2.4vw, 3.2rem);
+  line-height: 1.04;
+  margin-bottom: 18px;
+}
+
+.intro-text {
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(245, 158, 11, 0.16);
+  border-radius: 24px;
+  padding: 24px 22px;
+}
+
+.stat-card.large {
+  grid-column: span 2;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 0.92rem;
+  color: #8fb8ff;
+  margin-bottom: 14px;
+}
+
+.stat-card strong {
+  font-size: 2.75rem;
+  letter-spacing: -0.05em;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.2fr;
+  gap: 24px;
+}
+
+.card {
+  background: rgba(14, 25, 49, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 26px;
+}
+
+.card-heading {
+  margin-bottom: 22px;
+}
+
+.card-heading h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.task-form label,
+.field-row label {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.task-form span {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: #94a3b8;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 18px;
+  padding: 14px 16px;
+  color: #e2e8f0;
+  outline: none;
+}
+
+.task-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.primary-btn,
+.secondary,
+.danger {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  color: white;
+}
+
+.primary-btn:hover,
+.secondary:hover,
+.danger:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tasks-list {
+  display: grid;
+  gap: 16px;
+}
+
+.task-card {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.task-card.done {
+  opacity: 0.72;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.task-meta h4 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.task-meta p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 0.45rem 0.85rem;
+}
+
+.pill.priority {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.date {
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.secondary {
+  background: rgba(71, 85, 105, 0.9);
+  color: white;
+}
+
+.danger {
+  background: rgba(220, 38, 38, 0.95);
+  color: white;
+}
+
+.empty-state {
+  min-height: 220px;
+  border: 2px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .panel-intro,
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .panel,
+  .task-card,
+  .card {
+    padding: 20px;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
